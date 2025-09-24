@@ -1,0 +1,87 @@
+@import '../../../_base'; // path to your base file
+
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh; // full viewport minus navbar
+  padding: 10px;
+  background: $background-color;
+  position: relative;
+  overflow: hidden;
+
+   /* floating circle animation imported from base stylesheet */
+@include floating-circles($accent-color, 300px, $secondary-color, 180px);
+
+  .form-container {
+    max-width: 400px;
+    width: 100%;
+    z-index: 1;
+
+    .register-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      @include box-shadow;
+      @include transition;
+      position: relative;
+      animation: slide-in 0.8s ease-out;
+
+      h1 {
+        text-align: center;
+        color: $primary-color;
+        margin-bottom: $spacing-unit;
+        font-size: 2rem;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+
+        label {
+          margin-bottom: 0.3rem;
+          font-weight: 500;
+        }
+
+        input {
+          width: 100%;
+          padding: 0.6rem;
+          border: 1px solid #ddd;
+          border-radius: 6px;
+          margin-bottom: $spacing-unit;
+          font-size: 1rem;
+          @include transition;
+          &:focus {
+            border-color: $secondary-color;
+            box-shadow: 0 0 5px rgba($secondary-color, 0.4);
+          }
+        }
+             p {
+    text-align: center;   
+    margin-top: 1rem;     
+    font-size: 0.95rem;   
+  }
+        
+      }
+
+      .success-msg {
+        margin-top: $spacing-unit;
+        text-align: center;
+        color: $accent-color;
+        font-weight: 500;
+      }
+    }
+
+    .artistic-btn
+    {
+  @include button-style;
+    }
+  }
+}
+
+
+/* Mobile adjustments */
+.register-page {
+  @include mobile-page-container;
+}

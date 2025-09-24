@@ -1,0 +1,60 @@
+<div class="my-arts-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="back-btn" routerLink="/artisthome">
+      <img src="assets/back-button.png" alt="Back" />
+    </div>
+    <button class="add-art-btn" routerLink="/uploadArt">+ Add Art</button>
+    <button class="add-art-btn" routerLink="/create-gallery">+ Create Gallery</button>
+  </div>
+
+  <!-- Arts Grid -->
+  <div class="arts-grid">
+    <div class="art-card" *ngFor="let art of myArts">
+      <!-- Image -->
+      <img [src]="'data:image/jpeg;base64,' + art.image" [alt]="art.title" />
+
+      <!-- Title & Info -->
+      <h3>{{ art.title }}</h3>
+      <h4>{{ art.mode }}</h4>
+      <p>{{ art.description }}</p>
+      <p><strong>Category:</strong> {{ getCategoryName(art.categoryId) }}</p>
+      <p><strong>Uploaded:</strong> {{ art.createdAt | date: 'medium' }}</p>
+
+      <!-- Card Actions -->
+      <div class="card-actions">
+        <button class="delete-btn" (click)="deleteArtPrompt(art)">Delete</button>
+        <button class="gallery-btn" (click)="addToGallery(art)">Add to Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Modal (OUTSIDE ngFor) -->
+  <div *ngIf="showGalleryDropdown" class="gallery-popup">
+    <div class="popup-content">
+      <h3>Select a Gallery</h3>
+      <select [(ngModel)]="selectedGallery">
+        <option *ngFor="let gallery of availableGallery" [ngValue]="gallery">
+          {{ gallery.galleryName }}
+        </option>
+      </select>
+      <div class="dropdown-actions">
+        <button class="confirm-btn" (click)="confirmAddToGallery(selectedGallery)">Confirm</button>
+        <button class="cancel-btn" (click)="showGalleryDropdown = false">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Popup -->
+<div *ngIf="showDeletePopup" class="gallery-popup">
+  <div class="popup-content">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete "<strong>{{ selectedArt?.title }}</strong>"?</p>
+    <div class="dropdown-actions">
+      <button class="confirm-btn" (click)="confirmDelete()">Yes, Delete</button>
+      <button class="cancel-btn" (click)="cancelDelete()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</div>

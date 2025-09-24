@@ -1,0 +1,122 @@
+@import '../../../_base'; // import base variables and mixins
+
+.upload-art-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  padding: 1rem;
+  background: $background-color;
+  position: relative;
+  overflow: hidden;
+
+   /* floating circle animation imported from base stylesheet */
+@include floating-circles($accent-color, 300px, $secondary-color, 180px);
+
+  .upload-container {
+    max-width: 1000px;
+    width: 100%;
+    z-index: 1;
+
+    form {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 2.5rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-unit;
+      @include box-shadow;
+      @include transition;
+      position: relative;
+      animation: slide-in 0.8s ease-out;
+
+      h1 {
+        text-align: center;
+        color: $primary-color;
+        margin-bottom: $spacing-unit;
+        font-size: 2rem;
+      }
+
+      label {
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+      }
+
+      input[type="text"],
+      input[type="file"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        @include transition;
+
+        &:focus {
+          border-color: $secondary-color;
+          box-shadow: 0 0 5px rgba($secondary-color, 0.4);
+        }
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        margin-top: $spacing-unit;
+        @include flex-center;
+        button {
+          @extend button; // reuse your button styles from global
+        }
+      }
+
+      .error-msg {
+        color: red;
+        font-size: 13px;
+        margin-top: 4px;
+        display: block;
+      }
+    }
+    .upload-button
+    {
+      @include button-style;
+    }
+
+  }
+}
+
+
+.back-btn {
+  display: inline-flex;          
+  align-items: center;
+  justify-content: center;
+  padding: 4px;                  
+  margin: 0.5rem 0 1rem 1rem;    
+  cursor: pointer;
+  border-radius: 6px;            
+ 
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.back-btn img {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3); /* highlight on hover */
+}
+
+.back-btn:hover img {
+  transform: scale(1.1);
+}
+
+
+.upload-art-page {
+  @include mobile-page-container;
+}
+

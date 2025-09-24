@@ -1,0 +1,33 @@
+<div class="layout">
+
+  <!-- If arts has items -->
+  <ng-container *ngIf="arts && arts.length > 0;">
+    <div *ngFor="let art of arts" 
+         class="art-item" 
+         [class.active]="selectedArts.includes(art)">
+         
+      <!-- Image -->
+      <img *ngIf="art.image"
+           [src]="'data:image/png;base64,' + art.image"
+           alt="{{ art.title }}"
+           (click)="toggleDetails(art)">
+
+      <!-- Details (inside the same container) -->
+      <div class="art-details">
+        <h3>{{ art.title }}</h3>
+        <p class="category">Category: {{ categoriesMap[art.categoryId] }}</p>
+        <p class="description">{{ art.description }}</p>
+        <p class="meta">Mode: {{ art.mode }}</p>
+        <p class="date">Uploaded: {{ art.createdAt | date:'mediumDate' }}</p>
+        
+        <div class="actions">
+          <span class="likes">❤️</span>
+          <span class="views">👁️ {{ art.views }}</span>
+           <button (click)="reported(art.artId)">Report</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+
+</div>

@@ -1,0 +1,53 @@
+<div class="back-btn" routerLink="/my-arts">
+  <img src="assets/back-button.png" alt="Back" />
+  
+</div>
+
+<div class="upload-art-page">
+  <div class="upload-container">
+    <form (ngSubmit)="onSubmit()" #uploadForm="ngForm">
+      
+      <h1>Upload Your Art</h1>
+
+      <!-- Title -->
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" [(ngModel)]="art.title" required>
+      <span class="error-msg" *ngIf="uploadForm.submitted && !art.title">Title is required</span>
+
+      <!-- Category -->
+      <label for="category">Category</label>
+     
+      <select id="category" name="category" [(ngModel)]="art.categoryId" required>
+        <option value="">Select Category</option>
+        <option *ngFor="let cat of categories" [value]="cat.categoryId">{{cat.categoryName}}</option>
+      </select>
+      <span class="error-msg" *ngIf="uploadForm.submitted && !art.categoryId">Category is required</span>
+
+      <!-- Description -->
+      <label for="description">Description</label>
+      <textarea id="description" name="description" [(ngModel)]="art.description" required></textarea>
+      <span class="error-msg" *ngIf="uploadForm.submitted && !art.description">Description is required</span>
+
+      <label for="mode">Mode</label>
+      <select id="mode" name="mode" [(ngModel)]="art.mode" required>
+
+        <option value="">Select Mode</option>
+        <option value="public">Public</option>
+        <option value="private">Private</option>
+      </select>
+
+      <!-- File Upload -->
+      <label for="image">Upload Image</label>
+      <input type="file" id="image" name="image" (change)="onFileSelected($event)" accept="image/*" required>
+      <span class="error-msg" *ngIf="uploadForm.submitted && !art.image">Image is required</span>
+
+    
+
+      <!-- Submit Button -->
+      <div class="submit-btn">
+        <button class="upload-button" type="submit">Upload Art</button>
+      </div>
+      
+    </form>
+  </div>
+</div>

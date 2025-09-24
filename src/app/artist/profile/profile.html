@@ -1,0 +1,63 @@
+<div class="back-btn" routerLink="/artisthome">
+  <img src="assets/back-button.png" alt="Back" />
+  
+</div>
+<div class="profile-container" *ngIf="user">
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <!-- Profile Header -->
+    <div class="profile-header">
+     
+      <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+      <p class="email">{{ user.email }}</p>
+    </div>
+
+    <!-- Profile Details -->
+    <div class="profile-details">
+      <div class="detail-row">
+        <span class="label">User ID:</span>
+        <span class="value">{{ user.userId }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Role:</span>
+        <span class="value">Artist</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Created On:</span>
+        <span class="value">{{ user.createdOn | date:'medium' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Created By:</span>
+        <span class="value">{{ user.createdBy }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Last Updated:</span>
+        <span class="value">{{ user.lastUpdatedOn | date:'medium' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Last Updated By:</span>
+        <span class="value">{{ user.lastUpdatedBy }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Email Verified:</span>
+        <span class="value" [ngClass]="{'verified': user.isEmailVerified, 'not-verified': !user.isEmailVerified}">
+          {{ user.isEmailVerified ? 'Yes' : 'No' }}
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">OTP Sent Time:</span>
+        <span class="value">{{ user.otpSentTime | date:'medium' }}</span>
+      </div>
+    </div>
+
+  
+   
+  </div>
+</div>

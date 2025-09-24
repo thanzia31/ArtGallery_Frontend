@@ -1,0 +1,114 @@
+<ngx-spinner
+  bdColor="rgba(0,0,0,0.5)"
+  size="medium"
+  color="#fff"
+  type="ball-scale-multiple"
+  [fullScreen]="true">
+</ngx-spinner>
+
+<div class="artist-home">
+  <div class="layout">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <!-- Search -->
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Search Arts..."
+        [(ngModel)]="searchTerm"
+        (input)="filteredArts()"
+      />
+
+      <!-- Selected Categories (multi-select tags) -->
+      <div class="selected-categories" *ngIf="selectedCategory.length">
+        <span class="selected-tag" *ngFor="let c of selectedCategory">
+          {{ c.categoryName }}
+          <button class="clear-btn" (click)="removeCategory(c)">×</button>
+        </span>
+      </div>
+
+      <!-- Categories (simple list) -->
+      <section class="categories">
+        <ul>
+          <li
+            *ngFor="let c of allCategories"
+            [class.active]="isCategorySelected(c)"
+            (click)="toggleCategory(c)"
+          >
+            {{ c.categoryName }}
+          </li>
+        </ul>
+      </section>
+
+      <!-- Popular Arts (vertical grid) -->
+      <section class="left-arts">
+      
+        <div class="popular-grid">
+          <div
+            class="art-card"
+            *ngFor="let art of filteredOtherArts"
+            [routerLink]="['/art-detail', art.artId]"
+          >
+            <img [src]="'data:image/png;base64,' + art.image" />
+            <h4>{{ art.title }}</h4>
+          </div>
+        </div>
+      </section>
+      <hr>
+
+      <!-- Most Recent Arts (horizontal scroll) -->
+      <section class="right-art">
+        <h2>Recent Art</h2>
+        <div class="right-grid">
+          <div class="art-card" *ngFor="let a of otherRecentArt">
+            <img [src]="'data:image/png;base64,' + a.image" />
+              <h3>{{ a.title }}</h3>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <main class="right-panel">
+      <!-- My Gallery -->
+      <section class="right-art">
+        <h2>My Gallery</h2>
+        <div class="right-grid">
+          <div class="art-card" *ngFor="let g of myGallery | slice:0:4; let i = index">
+            <img *ngIf="g.arts?.length" [src]="'data:image/png;base64,' + g.arts[0].image" />
+              <h3>{{ g.galleryName }}</h3>
+          </div>
+           <div class="gallery-card view-all" >
+    <a routerLink="/all-galleries">View All</a>
+  </div>
+        </div>
+      </section>
+
+      <section class="right-art">
+        <h2>My Arts</h2>
+        <div class="right-grid">
+          <div class="art-card" *ngFor="let a of myArts | slice:0:4; let i = index">
+            <img [src]="'data:image/png;base64,' + a.image" />
+              <h3>{{ a.title }}</h3>
+          </div>
+             <div class="gallery-card view-all" >
+    <a routerLink="/my-arts"> View All</a>
+  </div>
+        </div>
+      </section>
+
+    
+
+      <!-- Liked Arts -->
+      <section class="right-art">
+        <h2>Favourites</h2>
+        <div class="right-grid">
+          <div class="art-card" *ngFor="let la of favArts" [routerLink]="['/art-detail', la.artId]">
+            <img [src]="'data:image/png;base64,' + la.image" />
+            <h4>{{ la.title }}</h4>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

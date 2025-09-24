@@ -1,0 +1,42 @@
+
+
+<div class="back-btn" routerLink="/artisthome">
+  <img src="assets/back-button.png" alt="Back" />
+  
+</div>
+<div class="art-detail-container" *ngIf="art">
+  <!-- Header -->
+  <div class="art-header">
+    <h1 class="art-title">{{ art.title }}</h1>
+    <img src="assets/download.png" class="download-btn" alt="download icon" (click)="downloadImage()">
+  </div>
+
+  <!-- Image -->
+  <div class="art-image-wrapper">
+    <img [src]="'data:image/jpeg;base64,'+ art.image" alt="{{ art.title }}" class="art-image" />
+  </div>
+
+  <!-- Info Section -->
+  <div class="art-info">
+    <p><strong>Artist:</strong> {{ UserName}}</p>
+    <p><strong>Category:</strong> {{ CategoryName }}</p>
+    <p><strong>Uploaded At:</strong> {{ art.createdAt | date:'medium' }}</p>
+    <p class="desc">{{ art.description }}</p>
+  </div>
+
+  <!-- Footer Stats -->
+  <div class="art-stats">
+    <div class="stat">
+      <span class="icon">👁</span>
+      <span>{{ art.views || 0 }} Views</span>
+    </div>
+    <div class="stat">
+
+      <span class="icon" *ngIf="liked ; else disliked" (click)="dislike()">❤️</span>
+      <ng-template #disliked>
+<span class="icon" (click)="like()">🩶</span>
+      </ng-template>
+      <span>{{ likeCount }} Likes</span>
+    </div>
+  </div>
+</div>

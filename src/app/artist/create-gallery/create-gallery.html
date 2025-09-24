@@ -1,0 +1,31 @@
+
+<div class="back-btn" routerLink="/my-arts">
+      <img src="assets/back-button.png" alt="Back" />
+    </div>
+<div class="create-gallery-container">
+  <h2>Create New Gallery</h2>
+
+  <form [formGroup]="galleryForm" (ngSubmit)="onSubmit()">
+    <!-- Gallery Name -->
+    <div class="form-group">
+      <label for="galleryName">Gallery Name</label>
+      <input id="galleryName" type="text" formControlName="galleryName" placeholder="Enter gallery name" />
+    </div>
+
+    <!-- Arts Dropdown -->
+    <div class="form-group">
+      <label for="artSelect">Choose an Art</label>
+      <select id="artSelect" formControlName="artId">
+        <option value="">-- Select Art --</option>
+        <option *ngFor="let art of userArts" [value]="art.artId">
+          {{ art.title }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Creating...' : 'Create Gallery' }}
+    </button>
+  </form>
+</div>
