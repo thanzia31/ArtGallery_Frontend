@@ -36,6 +36,21 @@
         <option value="private">Private</option>
       </select>
 
+    <div *ngIf="myGallery.length > 0">
+  <label class="section-label">Add to Gallery</label>
+  <div *ngFor="let gal of myGallery" class="gallery-checkbox">
+    <input 
+      type="checkbox" 
+      [value]="gal.galleryId"
+      (change)="onGallerySelect($event,gal)"
+      
+      id="gal-{{gal.galleryId}}"
+    />
+    <label for="gal-{{gal.galleryId}}">{{ gal.galleryName }}</label>
+  </div>
+</div>
+
+
       <!-- File Upload -->
       <label for="image">Upload Image</label>
       <input type="file" id="image" name="image" (change)="onFileSelected($event)" accept="image/*" required>

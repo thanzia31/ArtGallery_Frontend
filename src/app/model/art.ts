@@ -1,3 +1,5 @@
+import { Gallery } from "./gallery";
+
 export interface Art {
   artistId: number;
   title: string;
@@ -9,4 +11,5 @@ export interface Art {
   views?: number;
   createdAt?: string;
   reported?: boolean;
+  galleryIds?:Gallery[];
 }

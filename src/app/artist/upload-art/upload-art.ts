@@ -7,6 +7,8 @@ import { Category } from '../../model/category';
 import { Router, RouterLink } from '@angular/router';
 import { LoginService } from '../../services/login-service';
 import { ToastrService } from 'ngx-toastr';
+import { Gallery } from '../../model/gallery';
+import { Art } from '../../model/art';
 
 @Component({
   selector: 'app-upload-art',
@@ -23,6 +25,7 @@ export class UploadArt implements OnInit {
   cdr=inject(ChangeDetectorRef);
   currUser!:number;
   toastr=inject(ToastrService);
+  myGallery:Gallery[]=[];
 
   art = {
     artistId: this.currUser,
@@ -41,11 +44,42 @@ export class UploadArt implements OnInit {
           this.currUser=res.id;
           console.log("current user " + this.currUser);
           this.art.artistId=this.currUser;
+          this.getMyGallery();
         }
       });
+
       
       
   }
+
+  getMyGallery()
+  {
+    this.artService.getGalleryByUser(this.currUser).subscribe({
+      next : (res) => {
+         const seen = new Set();
+      this.myGallery = res.filter((g: any) => {
+        if (seen.has(g.galleryId)) return false;
+        seen.add(g.galleryId);
+        return true;
+      });
+
+      this.cdr.detectChanges();
+      }
+    })
+  }
+selectedGalleries : Gallery[]=[];
+ onGallerySelect(event: any, gallery: Gallery) {
+  if (event.target.checked) {
+    if (!this.selectedGalleries.some(g => g.galleryId === gallery.galleryId)) {
+      this.selectedGalleries.push(gallery);
+    }
+  } else {
+    this.selectedGalleries = this.selectedGalleries.filter(g => g.galleryId !== gallery.galleryId);
+  }
+
+  console.log(this.selectedGalleries)
+}
+
 
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
@@ -76,15 +110,26 @@ export class UploadArt implements OnInit {
       alert("Title, CategoryId and Image are required!");
       return;
     }
+const artPayload: Art = {
+  ...this.art,
+  artistId: +this.currUser,
+  categoryId: +this.art.categoryId,
+  galleryIds: this.selectedGalleries.map(g => ({
+  galleryId: g.galleryId,
+  galleryName: g.galleryName
+  
+}))
 
-    this.artService.addArt(this.art).subscribe({
+};
+
+    this.artService.addArt(artPayload).subscribe({
       next: (res) => {
         console.log("Art added successfully:", res);
        this.toastr.success("Art Uploaded Successfully","Success");
         this.router.navigate(["/artisthome"])
       },
       error: (err) => {
-        console.log(this.art)
+        console.log(artPayload)
         console.error("Error occurred:", err);
         
        this.toastr.error("Error Uplaoding Art.Try Again","Error");

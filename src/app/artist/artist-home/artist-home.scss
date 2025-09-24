@@ -6,11 +6,17 @@
   font-family: $font-stack;
   padding: 1.5rem;
 
+  
   .layout {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start; // left and right at top
+  display: grid;
+  grid-template-columns: 2fr 1.5fr;
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr; // stack panels vertically
+    gap: 20px;
   }
+}
 
   /* LEFT PANEL */
   .left-panel {
@@ -193,4 +199,10 @@
 .right-grid::-webkit-scrollbar-thumb {
   background: gray;
   border-radius: 4px;
+}
+
+
+
+.artist-home {
+  @include mobile-page-container;
 }

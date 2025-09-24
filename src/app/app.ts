@@ -36,11 +36,13 @@ export class App implements OnInit {
    
    this.authService.isLoggedIn().subscribe(val => {
       this.isLoggedIn = val;
+      this.cdr.detectChanges();
     });
 
     this.authService.checkLogin().subscribe(res => {
       console.log("ckeck log resss" , res);
       this.isLoggedIn = res.loggedIn;
+      this.cdr.detectChanges()
     });
   this.getUserName();
      

@@ -1,0 +1,45 @@
+<div class="my-gallery-page" *ngIf="myGallery.length > 0; else noGallery">
+
+    <div class="page-header">
+    <div class="back-btn" routerLink="/artisthome">
+      <img src="assets/back-button.png" alt="Back" />
+    </div>
+    <button class="add-art-btn" routerLink="/create-gallery">+ Add Gallery</button>
+    <!-- <button class="add-art-btn" routerLink="/create-gallery">+ Create Gallery</button> -->
+  </div>
+  <h2>My Galleries</h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-card" *ngFor="let gal of myGallery">
+
+      <!-- Thumbnail -->
+      <div class="gallery-thumb">
+        <img 
+          [src]="gal.arts && gal.arts.length > 0 ? 'data:image/png;base64,' + gal.arts[0].image : 'assets/placeholder.jpg'" 
+          [alt]="gal.galleryName"
+        />
+      </div>
+
+      <!-- Title -->
+      <h3 class="gallery-title">{{ gal.galleryName }}</h3>
+
+      <!-- Add / Delete icons at bottom right -->
+      <div class="card-actions">
+        <button class="action-btn add-btn" (click)="onAddArt(gal)">
+          <img src="assets/image-gallery.png" alt="Add Art" />
+        </button>
+        <button class="action-btn delete-btn" (click)="onDeleteGallery(gal)">
+          <img src="assets/bin.png" alt="Delete" />
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #noGallery>
+  <p class="empty-msg">No galleries yet. Start by creating one!</p>
+  <div class="empty-action">
+    <img src="assets/icons/add.png" alt="Add Gallery" class="action-btn add-btn" (click)="onAddGallery()" />
+  </div>
+</ng-template>

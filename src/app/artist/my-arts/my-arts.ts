@@ -29,6 +29,8 @@ export class MyArts implements OnInit {
   showGalleryDropdown = false;
   selectedGallery!:Gallery;
   toastr=inject(ToastrService);
+  searchTerm="";
+  filteredMyArts:Art[]=[]
 
   ngOnInit(): void {
       this.loginService.getuser().subscribe({
@@ -48,6 +50,7 @@ export class MyArts implements OnInit {
       next:(res)=>
       {
         this.myArts=res;
+        this.filteredMyArts=res;
         this.cdr.detectChanges();
         console.log(this.myArts);
       }
@@ -55,7 +58,17 @@ export class MyArts implements OnInit {
   }
 
  
+filteredArts()
+{
+  let filter=[...this.myArts]
 
+  if(this.searchTerm.trim())
+    {
+      filter=filter.filter(a=> a.title.toLowerCase().includes(this.searchTerm.toLowerCase()))
+    }
+
+  this.filteredMyArts=filter;
+}
   
   getCategory()
   {

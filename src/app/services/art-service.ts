@@ -92,7 +92,7 @@ export class ArtService {
 
   getOtherRecentArt(userId : number):Observable<any>
   {
-    return this.http.get(`${this.apiUrl}/otherRecentArt`,{withCredentials:true});
+    return this.http.get(`${this.apiUrl}/otherRecentArt?userId=${userId}`,{withCredentials:true});
   }
 
   checkLiked(userId : number,artId : number):Observable<boolean>
