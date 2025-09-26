@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { ArtService } from '../../services/art-service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Art } from '../../model/art';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-art-details',
-  imports: [DatePipe,FormsModule,CommonModule],
+  imports: [DatePipe,FormsModule,CommonModule,RouterLink],
   templateUrl: './art-details.html',
   styleUrl: './art-details.scss'
 })
@@ -17,31 +17,47 @@ export class ArtDetails implements OnInit {
 
   artService = inject(ArtService);
   isLoading=true;
-  CategoryId !: Number | null;
+  GalleryId !: Number | null;
   route=inject(ActivatedRoute);
   cdr=inject(ChangeDetectorRef);
   loginService=inject(LoginService);
   authService = inject(AuthService);
   router=inject(Router);
-  arts:Art[]=[];
+  arts:any;
    selectedArts: Art[] = [];
   categoriesMap: { [key: number]: string } = {}; 
+  likeCount!:number;
 
   ngOnInit(): void {
       const type=this.route.snapshot.paramMap.get('type');
       const id = this.route.snapshot.paramMap.get('id');
-      this.CategoryId=Number(id);
-    this.artService.getArtByCategory(this.CategoryId).subscribe({
-      next : (res) =>
-      {
-        console.log("art details" , res);
-        this.arts=res;
-        this.isLoading=false;
-        this.cdr.detectChanges();
-      }
-    })
+      this.GalleryId=Number(id);
+    this.artService.getArtByGallery(this.GalleryId).subscribe({
+  next: (res) => {
+    this.arts = res.map((art: Art) => ({
+      ...art,
+      likeCount: 0 
+    }));
+
+    // fetch like count for each art
+    this.arts.forEach((art:any) => {
+      this.artService.likeCount(art.artId!).subscribe({
+        next: (count) => {
+          art.likeCount = count;
+          this.cdr.detectChanges();
+        }
+      });
+    });
+
+    this.isLoading = false;
+    this.cdr.detectChanges();
+  }
+});
+
     this.getCategory();
   }
+
+
 
   getCategory()
 {

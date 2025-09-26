@@ -74,7 +74,7 @@
       <section class="right-art">
         <h2>My Gallery</h2>
         <div class="right-grid">
-          <div class="art-card" *ngFor="let g of myGallery | slice:0:4; let i = index">
+          <div class="art-card" *ngFor="let g of myGallery | slice:0:4; let i = index" [routerLink]="['/art-details/gallery', g.galleryId]">
             <img *ngIf="g.arts?.length" [src]="'data:image/png;base64,' + g.arts[0].image" />
               <h3>{{ g.galleryName }}</h3>
           </div>

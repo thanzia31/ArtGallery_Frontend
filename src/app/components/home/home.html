@@ -38,23 +38,13 @@
   <!-- New Galleries Section -->
   <section class="galleries">
     <h2>New Galleries</h2>
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="assets/abstract.jpg" alt="Abstract" />
-        <p>Abstract</p>
-      </div>
-      <div class="gallery-card">
-        <img src="assets/minimalist.jpg" alt="Minimalist" />
-        <p>Minimalist</p>
-      </div>
-      <div class="gallery-card">
-        <img src="assets/portrait.jpg" alt="Portrait" />
-        <p>Portrait</p>
-      </div>
-      <div class="gallery-card">
-        <img src="assets/sketch.jpg" alt="Pencil Sketch" />
-        <p>Pencil Sketch</p>
-      </div>
+   
+
+       <div class="gallery-grid">
+          <div class="gallery-card" *ngFor="let g of myGallery | slice:0:4; let i = index" [routerLink]="['/art-details/gallery', g.galleryId]">
+            <img [src]="'data:image/png;base64,' + g.arts[0]?.image" />
+              <h3>{{ g.galleryName }}</h3>
+          </div>
     </div>
   </section>
 

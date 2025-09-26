@@ -3,10 +3,12 @@ import { RouterLink } from '@angular/router';
 import { ArtService } from '../../services/art-service';
 import { Art } from '../../model/art';
 import { CommonModule, DatePipe } from '@angular/common';
+import { GalleryWithArts } from '../../model/galleryWithArts';
+import { Gallery } from '../../model/gallery';
 
 @Component({
   selector: 'app-home',
-  imports: [DatePipe,CommonModule],
+  imports: [DatePipe,CommonModule,RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -52,6 +54,7 @@ export class Home implements OnInit {
 
   ngOnInit() {
     this.startAutoSlide();
+    this.getGallery();
   }
 
   ngOnDestroy() {
@@ -61,7 +64,7 @@ export class Home implements OnInit {
   startAutoSlide() {
     this.autoSlideInterval = setInterval(() => {
       this.nextSlide();
-    }, 6000);
+    }, 4000);
   }
 
   stopAutoSlide() {
@@ -84,6 +87,40 @@ export class Home implements OnInit {
   goToSlide(index: number) {
     this.currentSlide = index;
     this.cdr.detectChanges();
+  }
+
+
+  
+    myGallery:GalleryWithArts[]=[];
+  
+  
+   getGallery() {
+    this.artService.getGallery().subscribe({
+      next: (res: Gallery[]) => {
+        const grouped: { [key: number]: GalleryWithArts } = {};
+  
+        res.forEach(item => {
+          if (!grouped[item.galleryId]) { 
+            grouped[item.galleryId] = {
+              galleryId: item.galleryId,
+              galleryName: item.galleryName,
+              addedAt: item.addedAt ?? new Date(),
+              arts: []
+            };
+          }
+  
+          // find the art object by id
+          const artObj = this.arts.find(a => a.artId === item.artId);
+          if (artObj) {
+            grouped[item.galleryId].arts.push(artObj);
+          }
+        });
+  
+        this.myGallery = Object.values(grouped);
+        this.cdr.detectChanges();
+        console.log("Grouped Galleries with Arts", this.myGallery);
+      }
+    });
   }
 
 }

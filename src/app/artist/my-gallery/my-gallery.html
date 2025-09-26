@@ -13,7 +13,7 @@
     <div class="gallery-card" *ngFor="let gal of myGallery">
 
       <!-- Thumbnail -->
-      <div class="gallery-thumb">
+      <div class="gallery-thumb" [routerLink]="['/art-details/gallery', gal.galleryId]">
         <img 
           [src]="gal.arts && gal.arts.length > 0 ? 'data:image/png;base64,' + gal.arts[0].image : 'assets/placeholder.jpg'" 
           [alt]="gal.galleryName"
@@ -25,7 +25,7 @@
 
       <!-- Add / Delete icons at bottom right -->
       <div class="card-actions">
-        <button class="action-btn add-btn" (click)="onAddArt(gal)">
+        <button class="action-btn add-btn" [routerLink]="['/create-gallery',gal.galleryId]">
           <img src="assets/image-gallery.png" alt="Add Art" />
         </button>
         <button class="action-btn delete-btn" (click)="onDeleteGallery(gal)">
@@ -35,11 +35,26 @@
 
     </div>
   </div>
+
+ <!-- Delete Confirmation Popup -->
+<div *ngIf="showDeletePopup" class="gallery-popup">
+  <div class="popup-content">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete "<strong>{{ selectedGallery?.galleryName }}</strong>"?</p>
+    <div class="dropdown-actions">
+      <button class="confirm-btn" (click)="confirmDelete()">Yes, Delete</button>
+      <button class="cancel-btn" (click)="cancelDelete()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+
 </div>
 
 <ng-template #noGallery>
   <p class="empty-msg">No galleries yet. Start by creating one!</p>
   <div class="empty-action">
-    <img src="assets/icons/add.png" alt="Add Gallery" class="action-btn add-btn" (click)="onAddGallery()" />
+    <img src="assets/icons/add.png" alt="Add Gallery" class="action-btn add-btn" routerLink="/create-gallery" />
   </div>
 </ng-template>

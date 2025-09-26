@@ -26,6 +26,7 @@ export class ArtDetail implements OnInit {
   artId!:number;
   liked!:boolean;
   likeCount!:number;
+ 
 
   ngOnInit(): void {
 
@@ -34,6 +35,16 @@ export class ArtDetail implements OnInit {
     this.getUsers();
     this.getUserId();
     this.getLikeCount();
+
+    this.artService.addViews(this.artId).subscribe({
+      next:(res) => {
+        console.log("View added successfully");
+        
+        this.getArt();
+        this.cdr.detectChanges();
+      }
+    })
+    
    
   }
 
@@ -137,6 +148,8 @@ like()
     {
       console.log("Art like successfully");
       this.getLikeCount();
+      this.checkLiked();
+      this.cdr.detectChanges();
     },
     error : (err) => 
     {
@@ -152,6 +165,8 @@ dislike()
     {
       console.log("Art disliked successfully");
       this.getLikeCount();
+      this.checkLiked();
+      this.cdr.detectChanges();
     },
     error : (err) => {
       console.log("Error disliking art",err);

@@ -1,31 +1,40 @@
-
 <div class="back-btn" routerLink="/my-gallery">
-      <img src="assets/back-button.png" alt="Back" />
-    </div>
+  <img src="assets/back-button.png" alt="Back" />
+</div>
+
 <div class="create-gallery-container">
   <h2>Create New Gallery</h2>
 
+  <!-- Wrap everything in a form with [formGroup] -->
   <form [formGroup]="galleryForm" (ngSubmit)="onSubmit()">
+    
     <!-- Gallery Name -->
     <div class="form-group">
       <label for="galleryName">Gallery Name</label>
-      <input id="galleryName" type="text" formControlName="galleryName" placeholder="Enter gallery name" />
+      <input 
+        id="galleryName" 
+        type="text" 
+        formControlName="galleryName" 
+        placeholder="Enter gallery name" />
     </div>
 
-    <!-- Arts Dropdown -->
+    <!-- Arts Image Grid -->
     <div class="form-group">
-      <label for="artSelect">Choose an Art</label>
-      <select id="artSelect" formControlName="artId">
-        <option value="">-- Select Art --</option>
-        <option *ngFor="let art of userArts" [value]="art.artId">
-          {{ art.title }}
-        </option>
-      </select>
+      <label>Select Arts</label>
+      <div class="arts-grid">
+        <div 
+          *ngFor="let art of userArts" 
+          class="art-card" 
+          [class.selected]="isSelected(art.artId!)"
+          (click)="toggleArtSelection(art.artId!)">
+          
+          <img [src]="'data:image/png;base64,' + art.image" [alt]="art.title" />
+          <p>{{ art.title }}</p>
+        </div>
+      </div>
     </div>
-
-    <!-- Submit -->
-    <button type="submit" [disabled]="isLoading">
-      {{ isLoading ? 'Creating...' : 'Create Gallery' }}
-    </button>
+<div class="form-actions">
+    <button type="submit">Create Gallery</button>
+    </div>
   </form>
 </div>

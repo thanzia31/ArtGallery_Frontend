@@ -1,5 +1,5 @@
 
-
+@import '../../../_base';
 .back-btn {
   display: inline-flex;          
   align-items: center;
@@ -26,7 +26,7 @@
   transform: scale(1.1);
 }
 .create-gallery-container {
-  max-width: 400px;
+  max-width: 1100px;
   margin: 2rem auto;
   padding: 1.5rem;
   background: #fff;
@@ -43,6 +43,7 @@
     margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
+    justify-content: center;
 
     label {
       margin-bottom: 0.3rem;
@@ -61,26 +62,53 @@
         border-color: #007bff;
       }
     }
+
+    .arts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+
+.art-card {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
   }
 
+  p {
+    font-size: 13px;
+    padding: 4px;
+    color: #333;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    border-color: #007bff;
+  }
+
+  &.selected {
+    border-color: #007bff;
+    background: rgba(0,123,255,0.1);
+  }
+}
+
+  }
+.form-actions {
+  display: flex;
+  justify-content: center; // horizontal centering
+  margin-top: 1rem;        // optional spacing from above fields
+}
   button {
-    width: 100%;
-    padding: 0.7rem;
-    background: #007bff;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
-
-    &:disabled {
-      background: #aaa;
-      cursor: not-allowed;
-    }
-
-    &:hover:not(:disabled) {
-      background: #0056b3;
-    }
+   @include button-style;
   }
 }

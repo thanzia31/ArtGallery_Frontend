@@ -78,6 +78,15 @@ export const routes: Routes = [
             return import("./artist/create-gallery/create-gallery").then((m) => m.CreateGallery)
         }
     },
+
+    {
+        path : 'create-gallery/:galId',
+        loadComponent : () => {
+            return import("./artist/create-gallery/create-gallery").then((m)=>m.CreateGallery);
+        }
+
+    },
+
     {
         path : 'my-gallery',
         loadComponent : () => {

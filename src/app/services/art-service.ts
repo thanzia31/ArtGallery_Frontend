@@ -116,13 +116,34 @@ export class ArtService {
     return this.http.post(`${this.apiUrl}/addArtToGallery`,gallery,{withCredentials:true});
   }
 
-  createGallery(galleryName:string,artId:number):Observable<any>
+  createGallery(galleryName:string,artId:number[]):Observable<any>
   {
-    return this.http.post(`${this.apiUrl}/createGallery`,{galleryName:galleryName,artId:artId},{withCredentials:true})
+    return this.http.post(`${this.apiUrl}/createGallery`,{galleryName:galleryName,artIds:artId},{withCredentials:true})
   }
 
   deleteArtFromGallery(artId:number,galleryId:number):Observable<any>
   {
     return this.http.delete(`${this.apiUrl}/deleteArtFromGallery?ArtId=${artId}&GalleryId=${galleryId}`,{withCredentials:true})
   }
+
+  deleteGallery(galId:number):Observable<any>
+  {
+    return this.http.delete(`${this.apiUrl}/deleteGallery/${galId}`,{withCredentials:true});
+  }
+
+  addViews(artId:number):Observable<any>
+  {
+    return this.http.post(`${this.apiUrl}/addviews`,artId,{withCredentials:true});
+  }
+
+  getGalleryById(galId:number):Observable<any>
+  {
+    return this.http.get(`${this.apiUrl}/getGalleryById/${galId}`,{withCredentials:true})
+  }
+
+  addMultiArtToGallery(gal:any):Observable<any>
+  {
+    return this.http.post(`${this.apiUrl}/addMultiArtToGallery`,gal,{withCredentials:true})
+  }
+ 
 }

@@ -190,7 +190,7 @@ confirmDelete() {
         this.loadArts(); // reload arts
         this.showDeletePopup = false;
         this.cdr.detectChanges();
-        alert('Art deleted successfully'); // you can replace with toaster later
+        this.toastr.success('Art deleted successfully',"Success"); // you can replace with toaster later
       },
       error: (err) => console.error(err)
     });

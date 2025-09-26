@@ -6,6 +6,7 @@ import { ArtService } from '../../services/art-service';
 import { Gallery } from '../../model/gallery';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-my-gallery',
@@ -20,7 +21,11 @@ export class MyGallery implements OnInit {
   cdr=inject(ChangeDetectorRef);
   myGallery:GalleryWithArts[]=[];
   arts:Art[]=[]
-  artService=inject(ArtService);
+  artService=inject(ArtService); 
+  showDeletePopup:boolean=false;
+  showAddPopUp:boolean=false;
+  selectedGallery!:Gallery;
+  toastr=inject(ToastrService)
 
   ngOnInit(): void {
 
@@ -83,15 +88,41 @@ export class MyGallery implements OnInit {
 onAddGallery()
 {
   
+  
 }
 
 onDeleteGallery(gal:Gallery)
 {
+  this.showDeletePopup=true;
+  this.selectedGallery=gal;
+
+}
+
+confirmDelete()
+{
+  const id=this.selectedGallery.galleryId;
+
+  this.artService.deleteGallery(id).subscribe({
+    next : (res) => {
+      this.toastr.success("Gallery Deleted Successfully","Success");
+      this.showDeletePopup=false;
+      this.getGallery();
+      this.cdr.detectChanges();
+      
+    }
+  })
+
+}
+
+cancelDelete()
+{
+  this.showDeletePopup=false;
 
 }
 
 onAddArt(gal:Gallery)
 {
+  this.showAddPopUp=true;
 
 }
 }
